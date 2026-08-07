@@ -1,6 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from  'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useState } from 'react'; // Permite guardar y cambiar la pantalla que se muestra
+import DiscoverScreen from './Screens/DiscoverScreen'; // Importa la pantalla Descubre para poder mostrarla desde App.tsx
 
 import {
   Pressable,
@@ -10,6 +12,15 @@ import {
 } from 'react-native';
 
 export default function App() {
+  const [currentScreen, setCurrentScreen] = useState('home');
+  if (currentScreen === 'discover') {
+  return (
+    <DiscoverScreen
+      onGoHome={() => setCurrentScreen('home')}
+    />
+  );
+}
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
@@ -31,7 +42,7 @@ export default function App() {
       <View style={styles.divider} />
 
       <View style={styles.bottomBar}>
-  <View style={styles.navItem}>
+      <View style={styles.navItem}>
     <Ionicons name="home" size={24} color="#A67C52" />
     <Text style={styles.activeNavText}>Inicio</Text>
   </View>
@@ -41,10 +52,13 @@ export default function App() {
     <Text style={styles.navText}>Buscar</Text>
   </View>
 
-  <View style={styles.navItem}>
-    <Ionicons name="compass-outline" size={24} color="#F5F1E8" />
-    <Text style={styles.navText}>Descubre</Text>
-  </View>
+  <Pressable
+  style={styles.navItem}
+  onPress={() => setCurrentScreen('discover')}
+>
+  <Ionicons name="compass-outline" size={24} color="#F5F1E8" />
+  <Text style={styles.navText}>Descubre</Text>
+</Pressable>
 
   <View style={styles.navItem}>
     <Ionicons name="person-outline" size={24} color="#F5F1E8" />
