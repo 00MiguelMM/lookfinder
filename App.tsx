@@ -3,7 +3,8 @@ import { SafeAreaView } from  'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react'; {/* Permite guardar y cambiar la pantalla que se muestra */}
 import DiscoverScreen from './Screens/DiscoverScreen'; {/* Importa la pantalla Descubre para poder mostrarla desde App.tsx */}
-
+import SearchScreen from './Screens/SearchScreen';
+import ProfileScreen from './Screens/ProfileScreen';
 
 import {
   Pressable,
@@ -14,17 +15,13 @@ import {
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('home');
-  
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
 
-      {currentScreen === 'discover' ? (
-  <DiscoverScreen
-    onGoHome={() => setCurrentScreen('home')}
-  />
-) : (
-  <>
+      {currentScreen === 'home' && (
+        <>
     <View style={styles.settingsButton}>
       <Ionicons
         name="settings-outline"
@@ -42,6 +39,18 @@ export default function App() {
     <View style={styles.divider} />
   </>
 )}
+
+    {currentScreen === 'search' && (
+      <SearchScreen />
+    )}
+
+    {currentScreen === 'discover' && (
+      <DiscoverScreen />
+    )}
+
+    {currentScreen === 'profile' && (
+      <ProfileScreen />
+    )}
 
 <View style={styles.bottomBar}> {/* Barra inferior de navegación */}
 
