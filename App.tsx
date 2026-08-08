@@ -1,8 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from  'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from 'react'; // Permite guardar y cambiar la pantalla que se muestra
-import DiscoverScreen from './Screens/DiscoverScreen'; // Importa la pantalla Descubre para poder mostrarla desde App.tsx
+import { useState } from 'react'; {/* Permite guardar y cambiar la pantalla que se muestra */}
+import DiscoverScreen from './Screens/DiscoverScreen'; {/* Importa la pantalla Descubre para poder mostrarla desde App.tsx */}
+
 
 import {
   Pressable,
@@ -13,57 +14,119 @@ import {
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('home');
-  if (currentScreen === 'discover') {
-  return (
-    <DiscoverScreen
-      onGoHome={() => setCurrentScreen('home')}
-    />
-  );
-}
-
+  
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
 
-      <View style={styles.settingsButton}>
-        <Ionicons
-          name="settings-outline"
-          size={24}
-          color="#A67C52"
-        />
-      </View>
+      {currentScreen === 'discover' ? (
+  <DiscoverScreen
+    onGoHome={() => setCurrentScreen('home')}
+  />
+) : (
+  <>
+    <View style={styles.settingsButton}>
+      <Ionicons
+        name="settings-outline"
+        size={24}
+        color="#A67C52"
+      />
+    </View>
 
-      <Text style={styles.title}>LookFinder</Text>
+    <Text style={styles.title}>LookFinder</Text>
 
-        <Text style={styles.subtitle}>
-          "La moda se desvanece, el estilo es eterno" Yves Saint Laurent
-        </Text>
+    <Text style={styles.subtitle}>
+      "La moda se desvanece, el estilo es eterno" Yves Saint Laurent
+    </Text>
 
-      <View style={styles.divider} />
+    <View style={styles.divider} />
+  </>
+)}
 
-      <View style={styles.bottomBar}>
-      <View style={styles.navItem}>
-    <Ionicons name="home" size={24} color="#A67C52" />
-    <Text style={styles.activeNavText}>Inicio</Text>
-  </View>
+<View style={styles.bottomBar}> {/* Barra inferior de navegación */}
 
-  <View style={styles.navItem}>
-    <Ionicons name="search-outline" size={24} color="#F5F1E8" />
-    <Text style={styles.navText}>Buscar</Text>
-  </View>
-
+  {/* Botón Inicio */}
   <Pressable
-  style={styles.navItem}
-  onPress={() => setCurrentScreen('discover')}
->
-  <Ionicons name="compass-outline" size={24} color="#F5F1E8" />
-  <Text style={styles.navText}>Descubre</Text>
-</Pressable>
+    style={styles.navItem}
+    onPress={() => setCurrentScreen('home')}>
+    
+    <Ionicons
+      name="home"
+      size={24}
+      color={currentScreen === 'home' ? '#A67C52' : '#F5F1E8'}
+      />
+    <Text 
+      style={
+        currentScreen === 'home' 
+          ? styles.activeNavText
+          : styles.navText     
+        }>
+      Inicio
+    </Text>
+  </Pressable>
 
-  <View style={styles.navItem}>
-    <Ionicons name="person-outline" size={24} color="#F5F1E8" />
-    <Text style={styles.navText}>Perfil</Text>
-  </View>
+  {/* Botón Buscar */}
+  <Pressable
+    style={styles.navItem}
+    onPress={() => setCurrentScreen('search')}>
+
+    <Ionicons
+      name="search"
+      size={24}
+      color={currentScreen === 'search' ? '#A67C52' : '#F5F1E8'}
+      />
+
+    <Text
+      style={
+        currentScreen === 'search'
+          ? styles.activeNavText
+          : styles.navText
+        }>
+          Buscar
+    </Text>
+  </Pressable>
+
+  {/* Botón Descubre */}
+  <Pressable
+    style={styles.navItem}
+    onPress={() => setCurrentScreen('discover')}>
+
+    <Ionicons
+      name="compass-outline"
+      size={24}
+      color={currentScreen === 'discover' ? '#A67C52' : '#F5F1E8'}
+      />
+
+    <Text
+      style={
+        currentScreen === 'discover'
+          ? styles.activeNavText
+          : styles.navText
+        }>
+          Descubre
+    </Text>
+  </Pressable>
+
+  {/* Botón Perfil */}
+  <Pressable
+    style={styles.navItem}
+    onPress={() => setCurrentScreen('profile')}>
+
+    <Ionicons
+      name="person-outline"
+      size={24}
+      color={currentScreen === 'profile' ? '#A67C52' : '#F5F1E8'}
+      />
+
+    <Text
+      style={
+        currentScreen === 'profile'
+          ? styles.activeNavText
+          : styles.navText
+        }>
+          Perfil
+    </Text>
+  </Pressable>
 </View>
     </SafeAreaView>
   );
