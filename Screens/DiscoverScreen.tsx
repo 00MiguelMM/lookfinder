@@ -20,7 +20,7 @@ export default function DiscoverScreen() {
         <Ionicons
           name="arrow-forward"
           size={28}
-          color="#A67C52"
+          color="#234236"
         />
       </View>
 
@@ -30,7 +30,7 @@ export default function DiscoverScreen() {
         <Ionicons
           name="arrow-forward"
           size={28}
-          color="#A67C52"
+          color="#234236"
         />
       </View>
 
@@ -40,7 +40,7 @@ export default function DiscoverScreen() {
         <Ionicons
           name="arrow-forward"
           size={28}
-          color="#A67C52"
+          color="#234236"
         />
       </View>
 
@@ -50,7 +50,7 @@ export default function DiscoverScreen() {
         <Ionicons
           name="arrow-forward"
           size={28}
-          color="#A67C52"
+          color="#234236"
         />
       </View>
 
@@ -91,11 +91,8 @@ const styles = StyleSheet.create({
     section: {
     marginTop: 24,
     height: 70,
-    backgroundColor: '#234236',
-    borderTopWidth: 5,
-    borderBottomWidth: 5,
-    borderLeftWidth: 3,
-    borderRightWidth: 3,
+    backgroundColor: '#F5F1E8',
+    borderWidth: 2,
     borderColor: '#A67C52',
     borderRadius: 12,
     paddingHorizontal: 24,
@@ -108,6 +105,6 @@ const styles = StyleSheet.create({
     sectionTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#A67C52',
+    color: '#234236',
     },
 });
