@@ -1,8 +1,20 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-export default function DiscoverScreen() {
+ type DiscoverScreenProps = {
+  onGoToNews: () => void;
+  onGoToFashionEconomy: () => void;
+  onGoToLearnMore: () => void;
+  onGoToYouMayLike: () => void;
+};
+
+export default function DiscoverScreen({
+  onGoToNews,
+  onGoToFashionEconomy,
+  onGoToLearnMore,
+  onGoToYouMayLike
+}: DiscoverScreenProps) {
 
   return (
     <SafeAreaView style={styles.container}>
@@ -15,44 +27,55 @@ export default function DiscoverScreen() {
 
       <View style={styles.divider} />
 
-      <View style={styles.section}>
+      <Pressable 
+      style={styles.section}
+      onPress={onGoToNews} 
+      >
         <Text style={styles.sectionTitle}>Noticias</Text> {/* Sección de noticias */}
         <Ionicons
           name="arrow-forward"
           size={28}
           color="#234236"
         />
-      </View>
+      </Pressable>
 
-      <View style={styles.section}>
+      <Pressable
+      style={styles.section}
+      onPress={onGoToFashionEconomy} 
+      >
         <Text style={styles.sectionTitle}>Economía de la moda</Text> {/* Sección de economía de la moda */}
+        <Ionicons
+          name="arrow-forward"
+          size={28}
+          color="#234236"
+        />
+      </Pressable>
+
+      <Pressable
+        style={styles.section}
+        onPress={onGoToLearnMore}
+      >
+        <Text style={styles.sectionTitle}>Saber más</Text>
+         
+        <Ionicons
+          name="arrow-forward"
+          size={28}
+          color="#234236"
+        />
+      </Pressable>
+
+      <Pressable
+        style={styles.section}
+        onPress={onGoToYouMayLike}
+      >
+        <Text style={styles.sectionTitle}>Puede Interesarte</Text>
 
         <Ionicons
           name="arrow-forward"
           size={28}
           color="#234236"
         />
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Saber más</Text> {/* Sección de saber más */}
-
-        <Ionicons
-          name="arrow-forward"
-          size={28}
-          color="#234236"
-        />
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Puede Interesarte</Text> {/* Sección de puede interesarte */}
-
-        <Ionicons
-          name="arrow-forward"
-          size={28}
-          color="#234236"
-        />
-      </View>
+      </Pressable>
 
     </SafeAreaView>
   );

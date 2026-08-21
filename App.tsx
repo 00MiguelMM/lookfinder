@@ -5,6 +5,10 @@ import { useState } from 'react'; {/* Permite guardar y cambiar la pantalla que 
 import DiscoverScreen from './Screens/DiscoverScreen'; {/* Importa la pantalla Descubre para poder mostrarla desde App.tsx */}
 import SearchScreen from './Screens/SearchScreen';
 import ProfileScreen from './Screens/ProfileScreen';
+import NewsScreen from './Screens/NewsScreen';
+import FashionEconomyScreen from './Screens/FashionEconomyScreen';
+import LearnMoreScreen from './Screens/LearnMoreScreen';
+import YouMayLikeScreen from './Screens/YouMayLikeScreen';
 
 import {
   Pressable,
@@ -45,8 +49,29 @@ export default function App() {
     )}
 
     {currentScreen === 'discover' && (
-      <DiscoverScreen />
+      <DiscoverScreen 
+      onGoToNews={() => setCurrentScreen('news')}
+      onGoToFashionEconomy={() => setCurrentScreen('fashion-economy')}
+      onGoToLearnMore={() => setCurrentScreen('learn-more')}
+      onGoToYouMayLike={() => setCurrentScreen('you-may-like')}
+      />
     )}
+
+          {currentScreen === 'news' && (
+            <NewsScreen />
+          )}
+
+          {currentScreen === 'fashion-economy' && (
+            <FashionEconomyScreen />
+          )}
+
+          {currentScreen === 'learn-more' && (
+            <LearnMoreScreen />
+          )}
+
+          {currentScreen === 'you-may-like' && (
+            <YouMayLikeScreen />
+          )}
 
     {currentScreen === 'profile' && (
       <ProfileScreen />
