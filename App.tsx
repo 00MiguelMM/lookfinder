@@ -9,6 +9,7 @@ import NewsScreen from './Screens/NewsScreen';
 import FashionEconomyScreen from './Screens/FashionEconomyScreen';
 import LearnMoreScreen from './Screens/LearnMoreScreen';
 import YouMayLikeScreen from './Screens/YouMayLikeScreen';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import {
   Pressable,
@@ -21,6 +22,7 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState('home');
 
   return (
+    <SafeAreaProvider>
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
 
@@ -163,6 +165,7 @@ export default function App() {
   </Pressable>
 </View>
     </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
